@@ -8,7 +8,7 @@ All notable changes to this project will be documented in this file.
 - GPU spatial hashing and neighbor-cell indexing
 - WCSPH density and pressure calculations
 - Pressure and viscosity force calculations
-- Verlet particle integration
+- Semi-Implicit Euler particle integration
 - Static boundary particles (floor and walls)
 - CSV and XDMF data export
 - Poly6 and Wendland C2 smoothing kernels
@@ -18,8 +18,6 @@ All notable changes to this project will be documented in this file.
 - Gravity direction
 - Hash-cell range indexing
 - CUDA kernel launch ordering
-- Initial Verlet position update
-- Verlet kernel launch syntax
 
 ### Changed
 - Reorganized the simulation loop around the WCSPH propagator
@@ -31,5 +29,4 @@ All notable changes to this project will be documented in this file.
 - Updated CUDA and CMake build options
 
 ### Removed
-- Standalone Verlet implementation
 - Separate pressure and viscosity source files
