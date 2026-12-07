@@ -19,7 +19,6 @@ struct Constants {
 inline __constant__ Constants CONSTANTS;
 
 inline void uloadConstants(float smoothing_radius, float polytropic, float rest_density, float dt) {
-
     Constants computed {
 
         .SMOOTHING_INV = (smoothing_radius != 0.0f) ? (1.0f / smoothing_radius) : 0.0f,

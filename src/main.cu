@@ -11,8 +11,6 @@
 #include "loop/propagators.cuh"
 #include "loop/exporters.h"
 
-namespace
-{
     constexpr float spacing = 0.025f;
     constexpr int tank_x = 28;
     constexpr int tank_z = 12;
@@ -45,7 +43,6 @@ namespace
 
         return static_cast<float>(rho0 / sum);
     }
-}
 
 int main() {
     SceneSettings settings = {
@@ -65,7 +62,6 @@ int main() {
     cudaMemcpyFromSymbol(&uploaded, CONSTANTS, sizeof(uploaded));
 
     const double h = settings.smoothing_radius;
-    const double expected_wendland = 21.0 / (2.0 * pi * h*h*h);
 
     const int thickness = static_cast<int>(std::ceil(h / spacing));
     const int outer_x = tank_x + 2 * thickness;
@@ -111,7 +107,7 @@ int main() {
 
     Propagators::WCSPH propagator(&settings, &particles, &hashmap, &inter_data);
     const std::filesystem::path output = "output/";
-    Exporters::XDMF exporter(settings, output, "binary_data.bin", "xdmf_organization.xmf");
+    Exporters::XDMF exporter(settings, output, "sphdata.bin", "sphdata.xmf");
     exporter.Initialize(particles.dynamic_particle_count);
 
     for (uint32_t step = 0; step < settings.steps; ++step) {
