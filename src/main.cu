@@ -115,7 +115,7 @@ int main() {
 
         const uint32_t completed = step + 1;
         if (completed != 1 && completed % export_every != 0 && completed != settings.steps) continue;
-        exporter.Export(particles.positions_one, particles.velocities, inter_data.pressures, inter_data.densities, completed, settings.dt, particles.dynamic_particle_count);
+        exporter.Export(particles.positions_one, particles.accelerations, inter_data.pressures, inter_data.densities, completed, settings.dt, particles.dynamic_particle_count);
     }
 
     exporter.Finalize();
