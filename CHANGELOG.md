@@ -1,7 +1,7 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [v0.1.0]
 
 ### Added
 - CUDA/C++20 project structure and CMake build configuration
@@ -18,6 +18,7 @@ All notable changes to this project will be documented in this file.
 - Gravity direction
 - Hash-cell range indexing
 - CUDA kernel launch ordering
+- Use of constant before initialization
 
 ### Changed
 - Reorganized the simulation loop around the WCSPH propagator
